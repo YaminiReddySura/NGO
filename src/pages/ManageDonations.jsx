@@ -13,7 +13,7 @@ const ManageDonations = () => {
   const fetchDonations = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/donations"
+        `${import.meta.env.VITE_API_URL}/api/admin/donations`
       );
 
       const data = await response.json();
@@ -37,7 +37,7 @@ const ManageDonations = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/donations/${id}`,
+        `${import.meta.env.VITE_API_URL}/api/admin/donations/${id}`,
         {
           method: "DELETE",
         }
@@ -67,7 +67,6 @@ const ManageDonations = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,9 +94,7 @@ const ManageDonations = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-slate-700">
-
             <thead>
-
               <tr className="border-b border-slate-200 text-slate-900 font-bold">
                 <th className="py-3 pr-4">ID</th>
                 <th className="pr-4">Donor</th>
@@ -106,7 +103,6 @@ const ManageDonations = () => {
                 <th className="pr-4">Date</th>
                 <th className="text-center">Action</th>
               </tr>
-
             </thead>
 
             <tbody>
@@ -140,9 +136,7 @@ const ManageDonations = () => {
 
                     <td className="text-center py-3">
                       <button
-                        onClick={() =>
-                          deleteDonation(donation.id)
-                        }
+                        onClick={() => deleteDonation(donation.id)}
                         className="bg-rose-50 text-rose-600 hover:bg-rose-100 transition px-3.5 py-2 rounded-xl flex items-center gap-1.5 font-semibold text-xs border border-rose-200/60 shadow-sm mx-auto"
                       >
                         <FiTrash2 className="w-3.5 h-3.5" />
@@ -161,14 +155,10 @@ const ManageDonations = () => {
                   </td>
                 </tr>
               )}
-
             </tbody>
-
           </table>
         </div>
-
       </div>
-
     </div>
   );
 };

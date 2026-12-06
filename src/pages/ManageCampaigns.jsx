@@ -10,9 +10,7 @@ import {
 
 const ManageCampaigns = () => {
   const [campaigns, setCampaigns] = useState([]);
-
   const [loading, setLoading] = useState(true);
-
   const [editingId, setEditingId] = useState(null);
 
   const [formData, setFormData] = useState({
@@ -29,7 +27,7 @@ const ManageCampaigns = () => {
   const fetchCampaigns = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/campaigns"
+        `${import.meta.env.VITE_API_URL}/api/admin/campaigns`
       );
 
       const data = await response.json();
@@ -66,13 +64,12 @@ const ManageCampaigns = () => {
     e.preventDefault();
 
     try {
-      let url =
-        "http://localhost:5000/api/admin/campaigns";
+      let url = `${import.meta.env.VITE_API_URL}/api/admin/campaigns`;
 
       let method = "POST";
 
       if (editingId) {
-        url = `http://localhost:5000/api/admin/campaign/${editingId}`;
+        url = `${import.meta.env.VITE_API_URL}/api/admin/campaign/${editingId}`;
         method = "PUT";
       }
 
@@ -94,14 +91,12 @@ const ManageCampaigns = () => {
         );
 
         resetForm();
-
         fetchCampaigns();
       } else {
         alert(data.message);
       }
     } catch (error) {
       console.error(error);
-
       alert("Something went wrong.");
     }
   };
@@ -118,12 +113,11 @@ const ManageCampaigns = () => {
   };
 
   const deleteCampaign = async (id) => {
-    if (!window.confirm("Delete this campaign?"))
-      return;
+    if (!window.confirm("Delete this campaign?")) return;
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/campaigns/${id}`,
+        `${import.meta.env.VITE_API_URL}/api/admin/campaigns/${id}`,
         {
           method: "DELETE",
         }
@@ -133,7 +127,6 @@ const ManageCampaigns = () => {
 
       if (data.success) {
         alert("Campaign deleted.");
-
         fetchCampaigns();
       } else {
         alert(data.message);
@@ -153,7 +146,6 @@ const ManageCampaigns = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -172,7 +164,6 @@ const ManageCampaigns = () => {
             Add, update, and manage all NGO fundraising campaigns.
           </p>
         </div>
-
       </motion.div>
 
       <form
@@ -223,20 +214,16 @@ const ManageCampaigns = () => {
             required
             className="md:col-span-2 w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white focus:ring-1 focus:ring-emerald-500 text-blue-950 focus:outline-none transition-all shadow-sm"
           />
-
         </div>
 
         <div className="flex gap-4 mt-6">
-
           <button
             type="submit"
             className="bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 transition px-6 py-3 rounded-xl flex items-center gap-2 text-white font-bold shadow-md hover:shadow-lg transform hover:-translate-y-[1px]"
           >
             <FiPlus className="w-5 h-5" />
 
-            {editingId
-              ? "Update Campaign"
-              : "Add Campaign"}
+            {editingId ? "Update Campaign" : "Add Campaign"}
           </button>
 
           {editingId && (
@@ -249,9 +236,7 @@ const ManageCampaigns = () => {
               Cancel
             </button>
           )}
-
         </div>
-
       </form>
 
       <div className="glass-card rounded-3xl p-8 border border-slate-200/60 shadow-xl bg-white overflow-hidden">
@@ -261,9 +246,7 @@ const ManageCampaigns = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-slate-700">
-
             <thead>
-
               <tr className="border-b border-slate-200 text-slate-900 font-bold">
                 <th className="py-3 pr-4">ID</th>
                 <th className="pr-4">Title</th>
@@ -272,13 +255,10 @@ const ManageCampaigns = () => {
                 <th className="pr-4">Raised</th>
                 <th className="text-center">Actions</th>
               </tr>
-
             </thead>
 
             <tbody>
-
               {campaigns.length > 0 ? (
-
                 campaigns.map((campaign) => (
                   <tr
                     key={campaign.id}
@@ -299,15 +279,11 @@ const ManageCampaigns = () => {
                     </td>
 
                     <td className="pr-4 font-medium text-slate-900">
-                      ₹{Number(
-                        campaign.goal_amount
-                      ).toLocaleString()}
+                      ₹{Number(campaign.goal_amount).toLocaleString()}
                     </td>
 
                     <td className="pr-4 font-bold text-emerald-600">
-                      ₹{Number(
-                        campaign.raised_amount
-                      ).toLocaleString()}
+                      ₹{Number(campaign.raised_amount).toLocaleString()}
                     </td>
 
                     <td className="text-center py-3">
@@ -329,12 +305,9 @@ const ManageCampaigns = () => {
                         </button>
                       </div>
                     </td>
-
                   </tr>
                 ))
-
               ) : (
-
                 <tr>
                   <td
                     colSpan="6"
@@ -343,14 +316,10 @@ const ManageCampaigns = () => {
                     No campaigns found.
                   </td>
                 </tr>
-
               )}
-
             </tbody>
-
           </table>
         </div>
-
       </div>
     </div>
   );

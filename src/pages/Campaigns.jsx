@@ -34,7 +34,9 @@ const Campaigns = () => {
 
   const fetchCampaigns = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/campaigns");
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/campaigns`
+      );
       const data = await response.json();
 
       if (data.success) {
@@ -183,7 +185,6 @@ const Campaigns = () => {
       <AnimatePresence>
         {selectedCampaign && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -192,7 +193,6 @@ const Campaigns = () => {
               className="absolute inset-0 bg-blue-950/40 backdrop-blur-xs"
             />
 
-            {/* Modal Box */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -234,7 +234,6 @@ const Campaigns = () => {
                     </p>
                   </div>
 
-                  {/* Stats & Progress */}
                   <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
                     <div className="flex justify-between items-center text-xs font-bold">
                       <span className="text-slate-500">Progress Towards Goal</span>
@@ -278,7 +277,6 @@ const Campaigns = () => {
                     </div>
                   </div>
 
-                  {/* Actions */}
                   <div className="flex gap-4 pt-2">
                     <Link
                       to="/donate"

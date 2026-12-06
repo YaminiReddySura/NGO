@@ -73,11 +73,12 @@ const Donate = () => {
 
   const fetchCampaigns = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/campaigns");
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/campaigns`
+      );
       const data = await response.json();
       if (data.success) {
         setCampaigns(data.campaigns);
-        // If no campaign was pre-selected, default to the first one in the list
         if (!location.state?.campaignId && data.campaigns.length > 0) {
           setFormData((prev) => ({
             ...prev,
@@ -113,7 +114,7 @@ const Donate = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/donations",
+        `${import.meta.env.VITE_API_URL}/api/donations`,
         {
           method: "POST",
           headers: {
@@ -135,7 +136,6 @@ const Donate = () => {
       if (data.success) {
         setSubmitted(true);
 
-        // Keep current selected campaign
         setFormData((prev) => ({
           ...prev,
           amount: "",
@@ -174,7 +174,6 @@ const Donate = () => {
       </motion.div>
 
       <div className="grid lg:grid-cols-12 gap-8 items-start">
-        {/* Left Column: Campaigns List */}
         <div className="lg:col-span-7 space-y-6">
           <h2 className="text-2xl font-bold text-blue-950">Select a Campaign to Support</h2>
 
@@ -219,7 +218,6 @@ const Donate = () => {
                       </div>
 
                       <div>
-                        {/* Progress Bar */}
                         <div className="w-full bg-slate-100 rounded-full h-1.5 mb-2 overflow-hidden">
                           <div
                             className="bg-emerald-500 h-1.5 rounded-full transition-all duration-300"
@@ -242,7 +240,6 @@ const Donate = () => {
           )}
         </div>
 
-        {/* Right Column: Donation Form */}
         <div className="lg:col-span-5">
           <motion.div
             initial={{ opacity: 0, y: 25 }}

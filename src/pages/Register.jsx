@@ -31,7 +31,7 @@ const Register = () => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/users/register",
+        `${import.meta.env.VITE_API_URL}/api/users/register`,
         {
           method: "POST",
           headers: {
@@ -79,7 +79,6 @@ const Register = () => {
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Full Name
@@ -131,7 +130,6 @@ const Register = () => {
             </label>
 
             <div className="relative">
-
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
@@ -146,9 +144,12 @@ const Register = () => {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-4 top-3.5 text-slate-400 hover:text-slate-600"
               >
-                {showPassword ? <FiEyeOff className="w-5 h-5" /> : <FiEye className="w-5 h-5" />}
+                {showPassword ? (
+                  <FiEyeOff className="w-5 h-5" />
+                ) : (
+                  <FiEye className="w-5 h-5" />
+                )}
               </button>
-
             </div>
           </div>
 
@@ -174,7 +175,6 @@ const Register = () => {
             <FiUserPlus className="w-5 h-5" />
             Register
           </button>
-
         </form>
 
         <p className="text-center text-slate-500 mt-6 text-sm">
@@ -186,7 +186,6 @@ const Register = () => {
             Login
           </Link>
         </p>
-
       </motion.div>
     </div>
   );

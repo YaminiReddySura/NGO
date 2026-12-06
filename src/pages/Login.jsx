@@ -24,23 +24,25 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-        }),
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/auth/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: formData.email,
+            password: formData.password,
+          }),
+        }
+      );
 
       const data = await response.json();
 
       if (data.success) {
         alert(data.message);
 
-        // Save user data
         localStorage.setItem("user", JSON.stringify(data.user));
 
         setFormData({
@@ -48,7 +50,6 @@ const Login = () => {
           password: "",
         });
 
-        // Redirect to Dashboard
         navigate("/dashboard");
       } else {
         alert(data.message);
@@ -61,19 +62,16 @@ const Login = () => {
 
   return (
     <div className="max-w-md mx-auto py-16 px-4">
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="glass-card rounded-3xl p-8 border border-slate-200/60 shadow-xl bg-white"
       >
-
         <h1 className="text-3xl font-extrabold text-center text-blue-950 mb-8">
           Login
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-
           <div>
             <label className="block text-sm font-semibold text-slate-700 mb-1.5">
               Email Address
@@ -95,7 +93,6 @@ const Login = () => {
             </label>
 
             <div className="relative">
-
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
@@ -110,9 +107,12 @@ const Login = () => {
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-4 top-3.5 text-slate-400 hover:text-slate-600"
               >
-                {showPassword ? <FiEyeOff className="w-5 h-5" /> : <FiEye className="w-5 h-5" />}
+                {showPassword ? (
+                  <FiEyeOff className="w-5 h-5" />
+                ) : (
+                  <FiEye className="w-5 h-5" />
+                )}
               </button>
-
             </div>
           </div>
 
@@ -123,7 +123,6 @@ const Login = () => {
             <FiLogIn className="w-5 h-5" />
             Login
           </button>
-
         </form>
 
         <p className="text-center text-slate-500 mt-6 text-sm">
@@ -135,9 +134,7 @@ const Login = () => {
             Register
           </Link>
         </p>
-
       </motion.div>
-
     </div>
   );
 };

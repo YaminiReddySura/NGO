@@ -13,7 +13,7 @@ const ManageUsers = () => {
   const fetchUsers = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/users"
+        `${import.meta.env.VITE_API_URL}/api/admin/users`
       );
 
       const data = await response.json();
@@ -37,7 +37,7 @@ const ManageUsers = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/admin/users/${id}`,
+        `${import.meta.env.VITE_API_URL}/api/admin/users/${id}`,
         {
           method: "DELETE",
         }
@@ -67,7 +67,6 @@ const ManageUsers = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
-
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -95,9 +94,7 @@ const ManageUsers = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-slate-700">
-
             <thead>
-
               <tr className="border-b border-slate-200 text-slate-900 font-bold">
                 <th className="py-3 pr-4">ID</th>
                 <th className="pr-4">Name</th>
@@ -105,7 +102,6 @@ const ManageUsers = () => {
                 <th className="pr-4">Registered On</th>
                 <th className="text-center">Action</th>
               </tr>
-
             </thead>
 
             <tbody>
@@ -152,14 +148,10 @@ const ManageUsers = () => {
                   </td>
                 </tr>
               )}
-
             </tbody>
-
           </table>
         </div>
-
       </div>
-
     </div>
   );
 };
