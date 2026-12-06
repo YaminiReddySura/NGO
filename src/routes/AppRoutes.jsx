@@ -10,7 +10,7 @@ import Volunteer from "../pages/Volunteer.jsx";
 import Contact from "../pages/Contact.jsx";
 import Login from "../pages/Login.jsx";
 import Register from "../pages/Register.jsx";
-import UserDashboard from "../pages/UserDashboard.jsx";
+import UserDashboard from "../pages/Userdashboard.jsx";
 
 import AdminDashboard from "../pages/AdminDashboard.jsx";
 import AdminLogin from "../pages/AdminLogin.jsx";
@@ -25,7 +25,6 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<MainLayout />}>
-
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="campaigns" element={<Campaigns />} />
@@ -83,7 +82,6 @@ const AppRoutes = () => {
             </ProtectedAdminRoute>
           }
         />
-
       </Route>
     </Routes>
   );
